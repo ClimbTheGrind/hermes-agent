@@ -157,6 +157,8 @@ def apply_managed_overlay(config: dict) -> dict:
         if isinstance(managed_expanded.get("model"), str):
             managed_expanded = dict(managed_expanded)
             managed_expanded["model"] = {"default": managed_expanded["model"]}
+        if isinstance(config.get("model"), str) and isinstance(managed_expanded.get("model"), dict):
+            config["model"] = {"default": config["model"]}  # the user's bare model survives a managed leaf
         return _deep_merge(config, managed_expanded)
     except Exception:
         logger.warning("managed scope: failed to apply config overlay", exc_info=True)
